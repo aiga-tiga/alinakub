@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Theatre Ticket Registration</title>
+      <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+
+  <style>
+
+    #thnks{
+      width: 600px;
+      height: 150px;
+      background-color: #ffe646;
+      color: white;
+      display: none;
+      text-align: center;
+      line-height: 150px;
+      font-size: 24px;
+      border-radius: 15px;
+      margin: 20px auto;
+    }
+     #res {
+  font-size: 14px;
+  width: 600px;
+  background-color: gray;
+  color: white;
+  display: none;
+  text-align: left;       
+  line-height: 1.6;      
+  border-radius: 15px;
+  margin: 20px auto;
+  padding: 20px;          
+  box-sizing: border-box; 
+}
+
+    body {
+      font-family: Arial, sans-serif;
+      background: #f3f3f3;
+      padding: 40px;
+    }
+    #title {
+      text-align: center;
+      margin-bottom: 20px;
+      
+    }
+    form {
+      background: white;
+      padding: 25px;
+      border-radius: 10px;
+      max-width: 400px;
+      margin: auto;
+      box-shadow: 0 0 10px rgba(0,0,0,0.2);
+    }
+    label {
+      display: block;
+      margin-top: 10px;
+    }
+    input, select, button {
+      width: 100%;
+      padding: 8px;
+      margin-top: 5px;
+      border: 1px solid #ccc;
+      border-radius: 5px;
+    }
+    .radio-group, .checkbox-group {
+      margin-top: 10px;
+    }
+    button {
+      background: #4CAF50;
+      color: white;
+      font-size: 16px;
+      cursor: pointer;
+      border: none;
+    }
+    button:hover {
+      background: #45a049;
+    }
+  </style>
+</head>
+<body>
+    <h2 id="title">Theatre Ticket Registration</h2>
+    <form id="ticketForm">
+        <label>Full Name:</label>
+        <input type="text" id="name" name="name" required>
+        
+        <label>Password:</label>
+        <input type="password" id="password" name="password" required>
+        
+        <label>Select Performance Date:</label>
+        <input type="date" id="date" name="date" required>
+        
+        <label>Number of Tickets (max 5):</label>
+        <input type="number" id="tickets" name="tickets" min="1" max="5" required>
+        
+        <label>Upload ID (e.g. passport, student card):</label>
+        <input type="file" id="file" name="file" required>
+        
+        <div class="radio-group">
+            <label>Seat Type:</label>
+            <input type="radio" name="seat" value="Regular" required> Regular
+            <input type="radio" name="seat" value="VIP"> VIP
+        </div>
+        
+        <div class="checkbox-group">
+            <input type="checkbox" id="agree" required>
+            <label for="agree">I agree to the terms and conditions</label>
+        </div>
+        
+        <button id="submit" type="submit">Buy Ticket</button>
+    </form>
+    <div id="thnks">🔥 Thank you for using our service! 🔥</div>
+    <div id="res">
+        <div> Information: </div>
+
+    </div>
+
+  <script>
+    const today = new Date().toISOString().split("T")[0];
+    document.getElementById("date").setAttribute("min", today);
+
+    document.getElementById("tickets").addEventListener("input", function() {
+      if (this.value > 5) {
+        alert("You cannot buy more than 5 tickets.");
+        this.value = 5;
+      }
+    });
+
+    document.getElementById("ticketForm").addEventListener("submit", function(event) {
+      event.preventDefault();
+      alert("🎟️ Ticket purchase successful!\nEnjoy your performance!");
+
+      let name = document.getElementById("name").value;
+    let password = document.getElementById("password").value;
+    let date = document.getElementById("date").value;
+    let tickets = document.getElementById("tickets").value;
+    let file = document.getElementById("file").value;
+    let seat = document.querySelector('input[name="seat"]:checked').value;
+    let agree = document.getElementById("agree").checked;
+
+    let summaryHTML = `
+      <h3>Ticket Purchase Summary</h3>
+      <p><strong>Name:</strong> ${name}</p>
+      <p><strong>Performance Date:</strong> ${date}</p>
+      <p><strong>Tickets:</strong> ${tickets}</p>
+      <p><strong>Seat Type:</strong> ${seat}</p>
+      <p><strong>Agreed to Terms:</strong> ${agree ? "Yes" : "No"}</p>
+    `;
+
+    let summaryDiv = document.getElementById("res");
+    summaryDiv.innerHTML = summaryHTML;
+
+    $("#res").hide().fadeIn(1000);
+    });
+
+    $(document).ready(function(){
+     
+        $("#title").slideUp().slideDown(2000);
+     
+      $("#submit").click(function(){
+        $("#ticketForm").slideUp(2000);
+      });
+
+        $("#submit").click(function(){
+            $("#thnks").slideDown(3000);
+        });
+    });
+
+  </script>
+
+</body>
+</html>
